@@ -264,7 +264,7 @@ function App() {
                 <h2>Um plano que <em>muda com você.</em></h2>
                 <p className="dark-intro">A proposta é simples: olhar para o seu momento com atenção e transformar intenção em ação possível.</p>
               </Reveal>
-              <div className="method-dial" aria-hidden="true"><span>THAÍS<br />MOREIRA</span><b><img src={OBJECTS.prancheta} alt="" loading="lazy" decoding="async" /></b></div>
+              <div className="method-clipboard" aria-hidden="true"><img src={OBJECTS.prancheta} alt="" loading="lazy" decoding="async" /></div>
             </div>
             <div className="step-list">
               {steps.map((step, index) => (
