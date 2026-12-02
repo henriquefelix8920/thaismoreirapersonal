@@ -6,13 +6,13 @@
 
 ## Paleta 60 / 30 / 10
 
-- **60% dominante — `#F4EFE8` / Areia clara**: fundo principal, respiro e sensação de espaço.
-- **30% secundária — `#2D3A32` / Verde profundo**: superfícies estruturais, navegação, textos fortes e cenas de método.
-- **10% destaque — `#E46B45` / Coral queimado**: CTAs, indicadores, pontos de foco e microdetalhes.
+- **60% dominante — #FF8EC7 / Rosa chiclete**: fundo principal, grandes áreas de respiro e base da composição.
+- **30% secundária — #FF1E8A / Rosa pink**: faixas, CTAs, superfícies de destaque e elementos de médio porte.
+- **10% destaque — #52042B / Vinho-magenta escuro**: tipografia, seções escuras, contornos e detalhes de contraste.
 
-Variações derivadas: areia com transparência para bordas e ruído visual; verde em opacidades para camadas; coral com opacidade para halos e estados suaves. Neutros funcionais (`#171A17` e `#FFFDF8`) aparecem somente quando necessários para legibilidade e não competem com a identidade.
+Variações funcionais permanecem dentro da mesma família: rosa muito claro (#FFF1F8) para molduras e superfícies de leitura; transparências do vinho para bordas e sombras; transparências do rosa pastel e do pink para halos e estados suaves. O vinho é a cor principal de texto sobre fundos rosa, preservando legibilidade e contraste.
 
-A combinação `#2D3A32` sobre `#F4EFE8` e `#FFFDF8` foi escolhida para texto principal. O coral é usado em áreas curtas e com texto verde profundo ou areia clara. Validar contraste novamente quando fotografias forem inseridas.
+A aplicação respeita a proporção como direção visual: o rosa chiclete ocupa a maior parte dos fundos, o pink concentra a energia em chamadas e blocos de destaque, e o vinho aparece em áreas menores para ancorar a composição.
 
 ## Tipografia
 
