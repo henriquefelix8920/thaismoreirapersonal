@@ -177,7 +177,7 @@ function App() {
   return (
     <div className="site-shell" ref={progressRef}>
       <header className={`site-header ${menuOpen ? 'menu-is-open' : ''}`}>
-        <a className="wordmark" href="#inicio" onClick={closeMenu} aria-label="Thaís Moreira Personal, início">
+        <a className="wordmark" href="#inicio" onClick={closeMenu}>
           <span className="wordmark-mark">T<span className="wordmark-dot">.</span></span>
           <span className="wordmark-text">Thaís Moreira<small>personal trainer</small></span>
         </a>
@@ -206,7 +206,7 @@ function App() {
               <Reveal className="hero-support" delay={220}>
                 <p>Precisa de um plano que acompanhe a vida real — e de alguém que ajude você a continuar.</p>
                 <div className="hero-actions">
-                  <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Começar uma conversa <img className="micro-object micro-object-sm" src={OBJECTS.kettlebell} alt="" loading="lazy" decoding="async" /></a>
+                  <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Começar uma conversa <img className="micro-object micro-object-sm" src={OBJECTS.kettlebell} alt="" loading="lazy" decoding="async" /></a>
                   <a className="text-link" href="#metodo">Conhecer o método <img className="micro-object micro-object-sm" src={OBJECTS.faixa} alt="" loading="lazy" decoding="async" /></a>
                 </div>
               </Reveal>
@@ -297,7 +297,7 @@ function App() {
         <section id="para-voce" className="section scene-panel scene-pink audience-section" ref={registerScene} data-motion="depth">
           <div className="container audience-grid">
             <div className="audience-showcase">
-              <Reveal className="section-intro"><span className="section-index pink-index">04 / talvez seja você</span><h2>O treino pode caber no seu <em>agora.</em></h2><a className="button button-dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Conversar sobre o meu momento <img className="micro-object micro-object-sm" src={OBJECTS.faixa} alt="" loading="lazy" decoding="async" /></a></Reveal>
+              <Reveal className="section-intro"><span className="section-index pink-index">04 / talvez seja você</span><h2>O treino pode caber no seu <em>agora.</em></h2><a className="button button-dark" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Conversar sobre o meu momento <img className="micro-object micro-object-sm" src={OBJECTS.faixa} alt="" loading="lazy" decoding="async" /></a></Reveal>
               <Reveal className="couple-photo" delay={160}><img src="/images/thais-casal.webp" alt="Thaís Moreira e seu marido em um momento de movimento ao ar livre" loading="lazy" decoding="async" /><span>vida em movimento <b><img className="micro-object micro-object-xs" src={OBJECTS.tenis} alt="" loading="lazy" decoding="async" /></b></span></Reveal>
             </div>
             <div className="audience-list">
@@ -326,21 +326,23 @@ function App() {
         <section className="final-cta scene-panel scene-dark" ref={registerScene} data-motion="depth">
           <div className="cta-ring ring-large" aria-hidden="true" /><div className="cta-ring ring-small" aria-hidden="true" />
           <div className="container final-cta-inner">
-            <Reveal><span className="section-index light-index">06 / seu próximo passo</span><h2>Comece pelo que é <em>possível.</em></h2><p>Uma conversa pode ser o espaço entre querer mudar e finalmente encontrar um caminho que faça sentido.</p><a className="button button-pink" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Falar com Thaís no WhatsApp <img className="micro-object micro-object-sm" src={OBJECTS.prancheta} alt="" loading="lazy" decoding="async" /></a></Reveal>
+            <Reveal><span className="section-index light-index">06 / seu próximo passo</span><h2>Comece pelo que é <em>possível.</em></h2><p>Uma conversa pode ser o espaço entre querer mudar e finalmente encontrar um caminho que faça sentido.</p><a className="button button-pink" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Falar com Thaís no WhatsApp <img className="micro-object micro-object-sm" src={OBJECTS.prancheta} alt="" loading="lazy" decoding="async" /></a></Reveal>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-grid"><a className="wordmark footer-wordmark" href="#inicio"><span className="wordmark-mark">T<span className="wordmark-dot">.</span></span><span className="wordmark-text">Thaís Moreira<small>personal trainer</small></span></a><p>Estilo de vida que muda o corpo.</p><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp <img className="micro-object micro-object-xs" src={OBJECTS.corda} alt="" loading="lazy" decoding="async" /></a><span className="footer-legal">CREF8762 · © {new Date().getFullYear()}</span></div>
+        <div className="container footer-grid"><a className="wordmark footer-wordmark" href="#inicio"><span className="wordmark-mark">T<span className="wordmark-dot">.</span></span><span className="wordmark-text">Thaís Moreira<small>personal trainer</small></span></a><p>Estilo de vida que muda o corpo.</p><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp <img className="micro-object micro-object-xs" src={OBJECTS.corda} alt="" loading="lazy" decoding="async" /></a><span className="footer-legal">CREF8762 · © {new Date().getFullYear()}</span></div>
       </footer>
 
-      <a className="whatsapp-float" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Conversar com Thaís pelo WhatsApp" title="Conversar pelo WhatsApp">
+      <aside aria-label="Contato rápido">
+      <a className="whatsapp-float" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Conversar com Thaís pelo WhatsApp" title="Conversar pelo WhatsApp">
         <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
           <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .15 5.35.15 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.78 1.47h.01c6.57 0 11.92-5.35 11.93-11.92a11.84 11.84 0 0 0-3.48-8.42zM12.07 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.9 9.9 0 1 1 8.38 4.62zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.08-.13-.27-.2-.57-.35z" />
         </svg>
         <span className="whatsapp-float-label">Fale com a Thaís</span>
       </a>
+      </aside>
     </div>
   )
 }
