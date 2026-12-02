@@ -222,7 +222,6 @@ function App() {
               <div className="hero-photo-frame">
                 <div className="hero-photo-wash" />
                 <img src="/images/thais-correndo.webp" alt="Thaís Moreira correndo em um parque" fetchPriority="high" decoding="async" />
-                <div className="hero-photo-caption"><span>01 / presença</span><strong>ritmo real</strong></div>
               </div>
               <div className="hero-visual-note note-bottom">CREF8762<br /><strong>THAÍS MOREIRA</strong></div>
               <div className="hero-stamp">ESTILO DE VIDA<br /><b>QUE MUDA O CORPO</b></div>
