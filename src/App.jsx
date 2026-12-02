@@ -3,19 +3,18 @@ import './whatsapp.css'
 
 const WHATSAPP_URL = 'https://wa.me/5585921804445?text=Ol%C3%A1%2C%20Tha%C3%ADs%21%20Gostaria%20de%20saber%20mais%20sobre%20seus%20acompanhamentos.'
 const OBJECTS = {
-  halter: '/images/objects/halter.webp',
-  kettlebell: '/images/objects/kettlebell.webp',
-  cronometro: '/images/objects/cronometro.webp',
-  garrafa: '/images/objects/garrafa.webp',
-  corda: '/images/objects/corda.webp',
-  faixa: '/images/objects/faixa-elastica.webp',
-  tenis: '/images/objects/tenis.webp',
-  prancheta: '/images/objects/prancheta.webp',
+  halter: '/images/objects/halter.png',
+  kettlebell: '/images/objects/kettlebell.png',
+  cronometro: '/images/objects/cronometro.png',
+  garrafa: '/images/objects/garrafa.png',
+  corda: '/images/objects/corda.png',
+  faixa: '/images/objects/faixa-elastica.png',
+  tenis: '/images/objects/tenis.png',
+  prancheta: '/images/objects/prancheta.png',
 }
 
 const services = [
   {
-    number: '01',
     eyebrow: 'Acompanhamento',
     title: 'Consultoria semipresencial',
     text: 'Um plano de treino pensado para a sua rotina, com direção para você saber o que fazer e presença para não caminhar no escuro.',
@@ -23,7 +22,6 @@ const services = [
     icon: 'prancheta',
   },
   {
-    number: '02',
     eyebrow: 'Proximidade',
     title: 'Personal trainer',
     text: 'Treinar com atenção muda a experiência. O movimento fica mais consciente, o plano mais ajustado e a constância mais possível.',
@@ -31,7 +29,6 @@ const services = [
     icon: 'halter',
   },
   {
-    number: '03',
     eyebrow: 'Clareza',
     title: 'Avaliação física',
     text: 'Antes de acelerar, vale entender o ponto de partida. Uma leitura mais clara ajuda a transformar intenção em próximos passos.',
@@ -42,33 +39,33 @@ const services = [
 
 const steps = [
   {
-    number: '01',
     title: 'Entender',
     text: 'A sua rotina, seus objetivos e o momento que você está vivendo entram na conversa antes do treino.',
+    icon: 'cronometro',
   },
   {
-    number: '02',
     title: 'Orientar',
     text: 'O plano ganha forma com exercícios e escolhas que fazem sentido para o seu corpo e para o seu tempo.',
+    icon: 'tenis',
   },
   {
-    number: '03',
     title: 'Sustentar',
     text: 'Acompanhamento é criar espaço para ajustar a rota sem transformar cada desvio em motivo para desistir.',
+    icon: 'halter',
   },
 ]
 
 const audiences = [
-  ['01', 'Sua agenda vive mudando', 'Você quer treinar, mas precisa de um plano que não dependa de uma semana perfeita.'],
-  ['02', 'Você está recomeçando', 'Depois de muitas tentativas, procura uma forma mais gentil e consistente de continuar.'],
-  ['03', 'Falta direção', 'Você até se movimenta, mas sente que poderia aproveitar melhor o seu esforço com orientação.'],
+  ['Sua agenda vive mudando', 'Você quer treinar, mas precisa de um plano que não dependa de uma semana perfeita.', 'corda'],
+  ['Você está recomeçando', 'Depois de muitas tentativas, procura uma forma mais gentil e consistente de continuar.', 'cronometro'],
+  ['Falta direção', 'Você até se movimenta, mas sente que poderia aproveitar melhor o seu esforço com orientação.', 'halter'],
 ]
 
 const faqs = [
-  ['Como funciona a consultoria semipresencial?', 'A consultoria combina orientação e acompanhamento para que o treino faça sentido dentro da sua rotina. O primeiro passo é conversar sobre o seu momento e entender qual formato de acompanhamento se encaixa melhor.'],
-  ['Preciso estar em uma cidade específica?', 'O formato ideal depende do serviço e da forma de acompanhamento escolhida. Fale pelo WhatsApp para confirmar a disponibilidade e o formato indicado para você.'],
-  ['Nunca treinei. Posso começar?', 'Sim. Começar não exige saber tudo antes. A avaliação e a conversa inicial ajudam a transformar o primeiro passo em um caminho possível, com orientação.'],
-  ['E se eu já tiver parado várias vezes?', 'O método não parte da ideia de uma rotina perfeita. A proposta é entender o que cabe agora e construir consistência a partir da vida real.'],
+  ['Como funciona a consultoria semipresencial?', 'A consultoria combina orientação e acompanhamento para que o treino faça sentido dentro da sua rotina. O primeiro passo é conversar sobre o seu momento e entender qual formato de acompanhamento se encaixa melhor.', 'garrafa'],
+  ['Preciso estar em uma cidade específica?', 'O formato ideal depende do serviço e da forma de acompanhamento escolhida. Fale pelo WhatsApp para confirmar a disponibilidade e o formato indicado para você.', 'kettlebell'],
+  ['Nunca treinei. Posso começar?', 'Sim. Começar não exige saber tudo antes. A avaliação e a conversa inicial ajudam a transformar o primeiro passo em um caminho possível, com orientação.', 'faixa'],
+  ['E se eu já tiver parado várias vezes?', 'O método não parte da ideia de uma rotina perfeita. A proposta é entender o que cabe agora e construir consistência a partir da vida real.', 'tenis'],
 ]
 
 function useReveal() {
@@ -166,7 +163,7 @@ function App() {
           <a href="#formatos" onClick={closeMenu}>Formatos</a>
           <a href="#para-voce" onClick={closeMenu}>Para você</a>
           <a href="#duvidas" onClick={closeMenu}>Dúvidas</a>
-          <a className="nav-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer" onClick={closeMenu}>Falar no WhatsApp <img className="micro-object micro-object-xs" src={OBJECTS.prancheta} alt="" /></a>
+          <a className="nav-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer" onClick={closeMenu}>Falar no WhatsApp <img className="micro-object micro-object-xs" src={OBJECTS.tenis} alt="" loading="lazy" decoding="async" /></a>
         </nav>
       </header>
 
@@ -182,7 +179,7 @@ function App() {
               <Reveal className="hero-support" delay={220}>
                 <p>Precisa de um plano que acompanhe a vida real — e de alguém que ajude você a continuar.</p>
                 <div className="hero-actions">
-                  <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Começar uma conversa <img className="micro-object micro-object-sm" src={OBJECTS.tenis} alt="" /></a>
+                  <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Começar uma conversa <img className="micro-object micro-object-sm" src={OBJECTS.kettlebell} alt="" loading="lazy" decoding="async" /></a>
                   <a className="text-link" href="#metodo">Conhecer o método <img className="micro-object micro-object-sm" src={OBJECTS.faixa} alt="" /></a>
                 </div>
               </Reveal>
@@ -208,7 +205,7 @@ function App() {
         </section>
 
         <div className="ticker" aria-label="Mensagem da marca">
-          <div className="ticker-track"><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.corda} alt="" /><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.corda} alt="" /><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.corda} alt="" /></div>
+          <div className="ticker-track"><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.corda} alt="" decoding="async" /><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.garrafa} alt="" decoding="async" /><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.kettlebell} alt="" decoding="async" /></div>
         </div>
 
         <section className="section scene-panel scene-light" ref={registerScene} data-motion="drop">
@@ -224,9 +221,9 @@ function App() {
             </div>
           </div>
           <div className="signal-row container">
-            <Reveal delay={100}><div className="signal"><span>01</span><strong>sem tempo</strong><small>A agenda pede adaptação.</small></div></Reveal>
-            <Reveal delay={180}><div className="signal"><span>02</span><strong>sem direção</strong><small>O esforço pede clareza.</small></div></Reveal>
-            <Reveal delay={260}><div className="signal"><span>03</span><strong>sem constância</strong><small>O recomeço pede suporte.</small></div></Reveal>
+            <Reveal delay={100}><div className="signal"><strong>sem tempo</strong><small>A agenda pede adaptação.</small></div></Reveal>
+            <Reveal delay={180}><div className="signal"><strong>sem direção</strong><small>O esforço pede clareza.</small></div></Reveal>
+            <Reveal delay={260}><div className="signal"><strong>sem constância</strong><small>O recomeço pede suporte.</small></div></Reveal>
           </div>
         </section>
 
@@ -240,14 +237,13 @@ function App() {
                 <h2>Um plano que <em>muda com você.</em></h2>
                 <p className="dark-intro">A proposta é simples: olhar para o seu momento com atenção e transformar intenção em ação possível.</p>
               </Reveal>
-              <div className="method-dial" aria-hidden="true"><span>THAÍS<br />MOREIRA</span><b><img src={OBJECTS.faixa} alt="" /></b></div>
+              <div className="method-dial" aria-hidden="true"><span>THAÍS<br />MOREIRA</span><b><img src={OBJECTS.prancheta} alt="" decoding="async" /></b></div>
             </div>
             <div className="step-list">
               {steps.map((step, index) => (
-                <Reveal className="step" delay={index * 120} key={step.number}>
-                  <span className="step-number">{step.number}</span>
+                <Reveal className="step" delay={index * 120} key={step.title}>
                   <div><h3>{step.title}</h3><p>{step.text}</p></div>
-                  <span className="step-arrow"><img className="micro-object micro-object-sm" src={OBJECTS.tenis} alt="" /></span>
+                  <span className="step-arrow"><img className="micro-object micro-object-sm" src={OBJECTS[step.icon]} alt="" loading="lazy" decoding="async" /></span>
                 </Reveal>
               ))}
             </div>
@@ -262,8 +258,7 @@ function App() {
             </div>
             <div className="service-list">
               {services.map((service, index) => (
-                <Reveal className={`service-card ${index === 1 ? 'service-card-featured' : ''}`} delay={index * 100} key={service.number}>
-                  <span className="service-number">{service.number}</span>
+                <Reveal className={`service-card ${index === 1 ? 'service-card-featured' : ''}`} delay={index * 100} key={service.title}>
                   <div className="service-content"><span className="service-eyebrow">{service.eyebrow}</span><h3>{service.title}</h3><p>{service.text}</p><small>{service.detail}</small></div>
                   <span className="service-link"><img className="micro-object micro-object-md" src={OBJECTS[service.icon]} alt="" /></span>
                 </Reveal>
@@ -275,12 +270,12 @@ function App() {
         <section id="para-voce" className="section scene-panel scene-coral audience-section" ref={registerScene} data-motion="depth">
           <div className="container audience-grid">
             <div className="audience-showcase">
-              <Reveal className="section-intro"><span className="section-index coral-index">04 / talvez seja você</span><h2>O treino pode caber no seu <em>agora.</em></h2><a className="button button-dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Conversar sobre o meu momento <img className="micro-object micro-object-sm" src={OBJECTS.garrafa} alt="" /></a></Reveal>
-              <Reveal className="couple-photo" delay={160}><img src="/images/thais-casal.webp" alt="Thaís Moreira e seu marido em um momento de movimento ao ar livre" /><span>vida em movimento <b><img className="micro-object micro-object-xs" src={OBJECTS.garrafa} alt="" /></b></span></Reveal>
+              <Reveal className="section-intro"><span className="section-index coral-index">04 / talvez seja você</span><h2>O treino pode caber no seu <em>agora.</em></h2><a className="button button-dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Conversar sobre o meu momento <img className="micro-object micro-object-sm" src={OBJECTS.faixa} alt="" loading="lazy" decoding="async" /></a></Reveal>
+              <Reveal className="couple-photo" delay={160}><img src="/images/thais-casal.webp" alt="Thaís Moreira e seu marido em um momento de movimento ao ar livre" /><span>vida em movimento <b><img className="micro-object micro-object-xs" src={OBJECTS.tenis} alt="" loading="lazy" decoding="async" /></b></span></Reveal>
             </div>
             <div className="audience-list">
-              {audiences.map(([number, title, text], index) => (
-                <Reveal className="audience-item" delay={index * 120} key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div><b><img className="micro-object micro-object-sm" src={OBJECTS.kettlebell} alt="" /></b></Reveal>
+              {audiences.map(([title, text, icon], index) => (
+                <Reveal className="audience-item" delay={index * 120} key={title}><div><h3>{title}</h3><p>{text}</p></div><b><img className="micro-object micro-object-sm" src={OBJECTS[icon]} alt="" loading="lazy" decoding="async" /></b></Reveal>
               ))}
             </div>
           </div>
@@ -290,10 +285,10 @@ function App() {
           <div className="container faq-grid">
             <Reveal className="section-intro"><span className="section-index">05 / antes de começar</span><h2>Algumas respostas para você <em>seguir.</em></h2><p>Se a sua dúvida não estiver aqui, o melhor caminho é conversar diretamente pelo WhatsApp.</p></Reveal>
             <div className="faq-list">
-              {faqs.map(([question, answer], index) => {
+              {faqs.map(([question, answer, icon], index) => {
                 const isOpen = activeFaq === index
                 return <Reveal className={`faq-item ${isOpen ? 'is-open' : ''}`} delay={index * 70} key={question}>
-                  <button type="button" aria-expanded={isOpen} onClick={() => setActiveFaq(isOpen ? null : index)}><span>{question}</span><b><img className={`micro-object micro-object-sm ${isOpen ? 'is-active' : ''}`} src={isOpen ? OBJECTS.kettlebell : OBJECTS.cronometro} alt="" /></b></button>
+                  <button type="button" aria-expanded={isOpen} onClick={() => setActiveFaq(isOpen ? null : index)}><span>{question}</span><b><img className={`micro-object micro-object-sm ${isOpen ? 'is-active' : ''}`} src={OBJECTS[icon]} alt="" loading="lazy" decoding="async" /></b></button>
                   <div className="faq-answer" aria-hidden={!isOpen}><p>{answer}</p></div>
                 </Reveal>
               })}
@@ -304,13 +299,13 @@ function App() {
         <section className="final-cta scene-panel scene-dark" ref={registerScene} data-motion="depth">
           <div className="cta-ring ring-large" aria-hidden="true" /><div className="cta-ring ring-small" aria-hidden="true" />
           <div className="container final-cta-inner">
-            <Reveal><span className="section-index light-index">06 / seu próximo passo</span><h2>Comece pelo que é <em>possível.</em></h2><p>Uma conversa pode ser o espaço entre querer mudar e finalmente encontrar um caminho que faça sentido.</p><a className="button button-coral" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Falar com Thaís no WhatsApp <img className="micro-object micro-object-sm" src={OBJECTS.prancheta} alt="" /></a></Reveal>
+            <Reveal><span className="section-index light-index">06 / seu próximo passo</span><h2>Comece pelo que é <em>possível.</em></h2><p>Uma conversa pode ser o espaço entre querer mudar e finalmente encontrar um caminho que faça sentido.</p><a className="button button-coral" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Falar com Thaís no WhatsApp <img className="micro-object micro-object-sm" src={OBJECTS.prancheta} alt="" loading="lazy" decoding="async" /></a></Reveal>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-grid"><a className="wordmark footer-wordmark" href="#inicio"><span className="wordmark-mark">T<span className="wordmark-dot">.</span></span><span className="wordmark-text">Thaís Moreira<small>personal trainer</small></span></a><p>Estilo de vida que muda o corpo.</p><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp <img className="micro-object micro-object-xs" src={OBJECTS.tenis} alt="" /></a><span className="footer-legal">CREF8762 · © {new Date().getFullYear()}</span></div>
+        <div className="container footer-grid"><a className="wordmark footer-wordmark" href="#inicio"><span className="wordmark-mark">T<span className="wordmark-dot">.</span></span><span className="wordmark-text">Thaís Moreira<small>personal trainer</small></span></a><p>Estilo de vida que muda o corpo.</p><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp <img className="micro-object micro-object-xs" src={OBJECTS.corda} alt="" loading="lazy" decoding="async" /></a><span className="footer-legal">CREF8762 · © {new Date().getFullYear()}</span></div>
       </footer>
 
       <a className="whatsapp-float" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Conversar com Thaís pelo WhatsApp" title="Conversar pelo WhatsApp">
