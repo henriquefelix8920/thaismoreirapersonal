@@ -3,14 +3,14 @@ import './whatsapp.css'
 
 const WHATSAPP_URL = 'https://wa.me/5585921804445?text=Ol%C3%A1%2C%20Tha%C3%ADs%21%20Gostaria%20de%20saber%20mais%20sobre%20seus%20acompanhamentos.'
 const OBJECTS = {
-  halter: '/images/objects/halter.png',
-  kettlebell: '/images/objects/kettlebell.png',
-  cronometro: '/images/objects/cronometro.png',
-  garrafa: '/images/objects/garrafa.png',
-  corda: '/images/objects/corda.png',
-  faixa: '/images/objects/faixa-elastica.png',
-  tenis: '/images/objects/tenis.png',
-  prancheta: '/images/objects/prancheta.png',
+  halter: '/images/objects/halter.webp',
+  kettlebell: '/images/objects/kettlebell.webp',
+  cronometro: '/images/objects/cronometro.webp',
+  garrafa: '/images/objects/garrafa.webp',
+  corda: '/images/objects/corda.webp',
+  faixa: '/images/objects/faixa-elastica.webp',
+  tenis: '/images/objects/tenis.webp',
+  prancheta: '/images/objects/prancheta.webp',
 }
 
 const services = [
@@ -102,8 +102,9 @@ function useSceneMotion() {
   const progressRef = useRef(null)
 
   useEffect(() => {
-    let frame = 0
+    let frame = null
     const update = () => {
+      frame = null
       const viewport = window.innerHeight
       sceneRefs.current.forEach((node) => {
         if (!node) return
@@ -119,10 +120,18 @@ function useSceneMotion() {
         const progress = total > 0 ? window.scrollY / total : 0
         progressRef.current.style.setProperty('--page-progress', progress.toFixed(3))
       }
-      frame = window.requestAnimationFrame(update)
     }
-    frame = window.requestAnimationFrame(update)
-    return () => window.cancelAnimationFrame(frame)
+    const scheduleUpdate = () => {
+      if (frame === null) frame = window.requestAnimationFrame(update)
+    }
+    scheduleUpdate()
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+      if (frame !== null) window.cancelAnimationFrame(frame)
+    }
   }, [])
 
   const registerScene = (node) => {
@@ -136,14 +145,32 @@ function App() {
   const { registerScene, progressRef } = useSceneMotion()
   const [activeFaq, setActiveFaq] = useState(null)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [pointer, setPointer] = useState({ x: 0, y: 0 })
+  const menuToggleRef = useRef(null)
 
   const handlePointerMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect()
     const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2
     const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2
-    setPointer({ x, y })
+    event.currentTarget.style.setProperty('--pointer-x', x.toFixed(3))
+    event.currentTarget.style.setProperty('--pointer-y', y.toFixed(3))
   }
+
+  const resetPointer = (event) => {
+    event.currentTarget.style.setProperty('--pointer-x', '0')
+    event.currentTarget.style.setProperty('--pointer-y', '0')
+  }
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        menuToggleRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [menuOpen])
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -154,16 +181,16 @@ function App() {
           <span className="wordmark-mark">T<span className="wordmark-dot">.</span></span>
           <span className="wordmark-text">Thaís Moreira<small>personal trainer</small></span>
         </a>
-        <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((state) => !state)}>
+        <button ref={menuToggleRef} className="menu-toggle" type="button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-controls="menu-principal" aria-expanded={menuOpen} onClick={() => setMenuOpen((state) => !state)}>
           <span />
           <span />
         </button>
-        <nav className="main-nav" aria-label="Navegação principal">
+        <nav id="menu-principal" className="main-nav" aria-label="Navegação principal">
           <a href="#metodo" onClick={closeMenu}>Método</a>
           <a href="#formatos" onClick={closeMenu}>Formatos</a>
           <a href="#para-voce" onClick={closeMenu}>Para você</a>
           <a href="#duvidas" onClick={closeMenu}>Dúvidas</a>
-          <a className="nav-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer" onClick={closeMenu}>Falar no WhatsApp <img className="micro-object micro-object-xs" src={OBJECTS.tenis} alt="" loading="lazy" decoding="async" /></a>
+          <a className="nav-cta" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>Falar no WhatsApp <img className="micro-object micro-object-xs" src={OBJECTS.tenis} alt="" loading="lazy" decoding="async" /></a>
         </nav>
       </header>
 
@@ -185,7 +212,7 @@ function App() {
               </Reveal>
             </div>
 
-            <div className="hero-visual" onPointerMove={handlePointerMove} style={{ '--pointer-x': pointer.x, '--pointer-y': pointer.y }} aria-label="Thaís Moreira correndo ao ar livre" role="img">
+            <div className="hero-visual" onPointerMove={handlePointerMove} onPointerLeave={resetPointer} aria-label="Thaís Moreira correndo ao ar livre" role="img">
               <div className="hero-visual-note note-top">MOVIMENTO<br /><strong>com sentido</strong></div>
               <div className="hero-orbit orbit-one" />
               <div className="hero-orbit orbit-two" />
@@ -194,7 +221,7 @@ function App() {
               <div className="hero-axis axis-horizontal" />
               <div className="hero-photo-frame">
                 <div className="hero-photo-wash" />
-                <img src="/images/thais-correndo.webp" alt="Thaís Moreira correndo em um parque" />
+                <img src="/images/thais-correndo.webp" alt="Thaís Moreira correndo em um parque" fetchPriority="high" decoding="async" />
                 <div className="hero-photo-caption"><span>01 / presença</span><strong>ritmo real</strong></div>
               </div>
               <div className="hero-visual-note note-bottom">CREF8762<br /><strong>THAÍS MOREIRA</strong></div>
@@ -204,7 +231,7 @@ function App() {
           <div className="hero-scroll-note"><span className="scroll-line" /> role para descobrir</div>
         </section>
 
-        <div className="ticker" aria-label="Mensagem da marca">
+        <div className="ticker" aria-hidden="true">
           <div className="ticker-track"><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.corda} alt="" loading="lazy" decoding="async" /><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.garrafa} alt="" loading="lazy" decoding="async" /><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.kettlebell} alt="" loading="lazy" decoding="async" /></div>
         </div>
 
@@ -271,7 +298,7 @@ function App() {
           <div className="container audience-grid">
             <div className="audience-showcase">
               <Reveal className="section-intro"><span className="section-index pink-index">04 / talvez seja você</span><h2>O treino pode caber no seu <em>agora.</em></h2><a className="button button-dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Conversar sobre o meu momento <img className="micro-object micro-object-sm" src={OBJECTS.faixa} alt="" loading="lazy" decoding="async" /></a></Reveal>
-              <Reveal className="couple-photo" delay={160}><img src="/images/thais-casal.webp" alt="Thaís Moreira e seu marido em um momento de movimento ao ar livre" /><span>vida em movimento <b><img className="micro-object micro-object-xs" src={OBJECTS.tenis} alt="" loading="lazy" decoding="async" /></b></span></Reveal>
+              <Reveal className="couple-photo" delay={160}><img src="/images/thais-casal.webp" alt="Thaís Moreira e seu marido em um momento de movimento ao ar livre" loading="lazy" decoding="async" /><span>vida em movimento <b><img className="micro-object micro-object-xs" src={OBJECTS.tenis} alt="" loading="lazy" decoding="async" /></b></span></Reveal>
             </div>
             <div className="audience-list">
               {audiences.map(([title, text, icon], index) => (
@@ -288,8 +315,8 @@ function App() {
               {faqs.map(([question, answer, icon], index) => {
                 const isOpen = activeFaq === index
                 return <Reveal className={`faq-item ${isOpen ? 'is-open' : ''}`} delay={index * 70} key={question}>
-                  <button type="button" aria-expanded={isOpen} onClick={() => setActiveFaq(isOpen ? null : index)}><span>{question}</span><b><img className={`micro-object micro-object-sm ${isOpen ? 'is-active' : ''}`} src={OBJECTS[icon]} alt="" loading="lazy" decoding="async" /></b></button>
-                  <div className="faq-answer" aria-hidden={!isOpen}><p>{answer}</p></div>
+                  <button type="button" id={`faq-question-${index}`} aria-controls={`faq-answer-${index}`} aria-expanded={isOpen} onClick={() => setActiveFaq(isOpen ? null : index)}><span>{question}</span><b><img className={`micro-object micro-object-sm ${isOpen ? 'is-active' : ''}`} src={OBJECTS[icon]} alt="" loading="lazy" decoding="async" /></b></button>
+                  <div className="faq-answer" id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`} aria-hidden={!isOpen}><p>{answer}</p></div>
                 </Reveal>
               })}
             </div>
