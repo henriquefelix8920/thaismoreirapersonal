@@ -267,10 +267,10 @@ function App() {
           </div>
         </section>
 
-        <section id="para-voce" className="section scene-panel scene-coral audience-section" ref={registerScene} data-motion="depth">
+        <section id="para-voce" className="section scene-panel scene-pink audience-section" ref={registerScene} data-motion="depth">
           <div className="container audience-grid">
             <div className="audience-showcase">
-              <Reveal className="section-intro"><span className="section-index coral-index">04 / talvez seja você</span><h2>O treino pode caber no seu <em>agora.</em></h2><a className="button button-dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Conversar sobre o meu momento <img className="micro-object micro-object-sm" src={OBJECTS.faixa} alt="" loading="lazy" decoding="async" /></a></Reveal>
+              <Reveal className="section-intro"><span className="section-index pink-index">04 / talvez seja você</span><h2>O treino pode caber no seu <em>agora.</em></h2><a className="button button-dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Conversar sobre o meu momento <img className="micro-object micro-object-sm" src={OBJECTS.faixa} alt="" loading="lazy" decoding="async" /></a></Reveal>
               <Reveal className="couple-photo" delay={160}><img src="/images/thais-casal.webp" alt="Thaís Moreira e seu marido em um momento de movimento ao ar livre" /><span>vida em movimento <b><img className="micro-object micro-object-xs" src={OBJECTS.tenis} alt="" loading="lazy" decoding="async" /></b></span></Reveal>
             </div>
             <div className="audience-list">
@@ -299,7 +299,7 @@ function App() {
         <section className="final-cta scene-panel scene-dark" ref={registerScene} data-motion="depth">
           <div className="cta-ring ring-large" aria-hidden="true" /><div className="cta-ring ring-small" aria-hidden="true" />
           <div className="container final-cta-inner">
-            <Reveal><span className="section-index light-index">06 / seu próximo passo</span><h2>Comece pelo que é <em>possível.</em></h2><p>Uma conversa pode ser o espaço entre querer mudar e finalmente encontrar um caminho que faça sentido.</p><a className="button button-coral" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Falar com Thaís no WhatsApp <img className="micro-object micro-object-sm" src={OBJECTS.prancheta} alt="" loading="lazy" decoding="async" /></a></Reveal>
+            <Reveal><span className="section-index light-index">06 / seu próximo passo</span><h2>Comece pelo que é <em>possível.</em></h2><p>Uma conversa pode ser o espaço entre querer mudar e finalmente encontrar um caminho que faça sentido.</p><a className="button button-pink" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Falar com Thaís no WhatsApp <img className="micro-object micro-object-sm" src={OBJECTS.prancheta} alt="" loading="lazy" decoding="async" /></a></Reveal>
           </div>
         </section>
       </main>
