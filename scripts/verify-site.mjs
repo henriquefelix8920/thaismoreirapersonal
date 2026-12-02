@@ -5,6 +5,9 @@ const root = process.cwd()
 const app = readFileSync(resolve(root, 'src/App.jsx'), 'utf8')
 const html = readFileSync(resolve(root, 'index.html'), 'utf8')
 const css = readFileSync(resolve(root, 'src/styles.css'), 'utf8')
+const security = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8'))
+const notFound = readFileSync(resolve(root, 'public/404.html'), 'utf8')
+const robots = readFileSync(resolve(root, 'public/robots.txt'), 'utf8')
 
 const failures = []
 const checks = []
