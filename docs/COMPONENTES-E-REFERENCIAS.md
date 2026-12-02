@@ -9,6 +9,7 @@
 - Sequência sticky de método com estado ativo derivado da rolagem.
 - Accordion de dúvidas acessível.
 - CTA final com link para o perfil público fornecido.
+- Sistema de oito miniobjetos de personal trainer: halter, kettlebell, cronômetro, garrafa, corda, faixa elástica, tênis e prancheta. Cada símbolo anterior foi substituído por um objeto em escala pequena, mantendo os PNGs originais em alta resolução e usando WebP otimizado na interface.
 
 ## Pesquisa de padrões
 

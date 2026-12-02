@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 
 const INSTAGRAM_URL = 'https://www.instagram.com/thaismoreirapersonal/'
+const OBJECTS = {
+  halter: '/images/objects/halter.webp',
+  kettlebell: '/images/objects/kettlebell.webp',
+  cronometro: '/images/objects/cronometro.webp',
+  garrafa: '/images/objects/garrafa.webp',
+  corda: '/images/objects/corda.webp',
+  faixa: '/images/objects/faixa-elastica.webp',
+  tenis: '/images/objects/tenis.webp',
+  prancheta: '/images/objects/prancheta.webp',
+}
 
 const services = [
   {
@@ -9,6 +19,7 @@ const services = [
     title: 'Consultoria semipresencial',
     text: 'Um plano de treino pensado para a sua rotina, com direção para você saber o que fazer e presença para não caminhar no escuro.',
     detail: 'Para quem precisa de autonomia com suporte.',
+    icon: 'prancheta',
   },
   {
     number: '02',
@@ -16,6 +27,7 @@ const services = [
     title: 'Personal trainer',
     text: 'Treinar com atenção muda a experiência. O movimento fica mais consciente, o plano mais ajustado e a constância mais possível.',
     detail: 'Para quem quer acompanhamento de perto.',
+    icon: 'halter',
   },
   {
     number: '03',
@@ -23,6 +35,7 @@ const services = [
     title: 'Avaliação física',
     text: 'Antes de acelerar, vale entender o ponto de partida. Uma leitura mais clara ajuda a transformar intenção em próximos passos.',
     detail: 'Para quem quer começar com direção.',
+    icon: 'cronometro',
   },
 ]
 
@@ -152,7 +165,7 @@ function App() {
           <a href="#formatos" onClick={closeMenu}>Formatos</a>
           <a href="#para-voce" onClick={closeMenu}>Para você</a>
           <a href="#duvidas" onClick={closeMenu}>Dúvidas</a>
-          <a className="nav-cta" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" onClick={closeMenu}>Falar no Instagram <span>↗</span></a>
+          <a className="nav-cta" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" onClick={closeMenu}>Falar no Instagram <img className="micro-object micro-object-xs" src={OBJECTS.prancheta} alt="" /></a>
         </nav>
       </header>
 
@@ -168,8 +181,8 @@ function App() {
               <Reveal className="hero-support" delay={220}>
                 <p>Precisa de um plano que acompanhe a vida real — e de alguém que ajude você a continuar.</p>
                 <div className="hero-actions">
-                  <a className="button button-primary" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Começar uma conversa <span>↗</span></a>
-                  <a className="text-link" href="#metodo">Conhecer o método <span>↓</span></a>
+                  <a className="button button-primary" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Começar uma conversa <img className="micro-object micro-object-sm" src={OBJECTS.tenis} alt="" /></a>
+                  <a className="text-link" href="#metodo">Conhecer o método <img className="micro-object micro-object-sm" src={OBJECTS.faixa} alt="" /></a>
                 </div>
               </Reveal>
             </div>
@@ -194,7 +207,7 @@ function App() {
         </section>
 
         <div className="ticker" aria-label="Mensagem da marca">
-          <div className="ticker-track"><span>ESTILO DE VIDA QUE MUDA O CORPO</span><i>✳</i><span>ESTILO DE VIDA QUE MUDA O CORPO</span><i>✳</i><span>ESTILO DE VIDA QUE MUDA O CORPO</span><i>✳</i></div>
+          <div className="ticker-track"><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.corda} alt="" /><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.corda} alt="" /><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.corda} alt="" /></div>
         </div>
 
         <section className="section scene-panel scene-light" ref={registerScene} data-motion="drop">
@@ -226,14 +239,14 @@ function App() {
                 <h2>Um plano que <em>muda com você.</em></h2>
                 <p className="dark-intro">A proposta é simples: olhar para o seu momento com atenção e transformar intenção em ação possível.</p>
               </Reveal>
-              <div className="method-dial" aria-hidden="true"><span>THAÍS<br />MOREIRA</span><b>↘</b></div>
+              <div className="method-dial" aria-hidden="true"><span>THAÍS<br />MOREIRA</span><b><img src={OBJECTS.faixa} alt="" /></b></div>
             </div>
             <div className="step-list">
               {steps.map((step, index) => (
                 <Reveal className="step" delay={index * 120} key={step.number}>
                   <span className="step-number">{step.number}</span>
                   <div><h3>{step.title}</h3><p>{step.text}</p></div>
-                  <span className="step-arrow">↗</span>
+                  <span className="step-arrow"><img className="micro-object micro-object-sm" src={OBJECTS.tenis} alt="" /></span>
                 </Reveal>
               ))}
             </div>
@@ -251,7 +264,7 @@ function App() {
                 <Reveal className={`service-card ${index === 1 ? 'service-card-featured' : ''}`} delay={index * 100} key={service.number}>
                   <span className="service-number">{service.number}</span>
                   <div className="service-content"><span className="service-eyebrow">{service.eyebrow}</span><h3>{service.title}</h3><p>{service.text}</p><small>{service.detail}</small></div>
-                  <span className="service-link">↗</span>
+                  <span className="service-link"><img className="micro-object micro-object-md" src={OBJECTS[service.icon]} alt="" /></span>
                 </Reveal>
               ))}
             </div>
@@ -261,12 +274,12 @@ function App() {
         <section id="para-voce" className="section scene-panel scene-coral audience-section" ref={registerScene} data-motion="depth">
           <div className="container audience-grid">
             <div className="audience-showcase">
-              <Reveal className="section-intro"><span className="section-index coral-index">04 / talvez seja você</span><h2>O treino pode caber no seu <em>agora.</em></h2><a className="button button-dark" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Conversar sobre o meu momento <span>↗</span></a></Reveal>
-              <Reveal className="couple-photo" delay={160}><img src="/images/thais-casal.webp" alt="Thaís Moreira e seu marido em um momento de movimento ao ar livre" /><span>vida em movimento <b>↗</b></span></Reveal>
+              <Reveal className="section-intro"><span className="section-index coral-index">04 / talvez seja você</span><h2>O treino pode caber no seu <em>agora.</em></h2><a className="button button-dark" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Conversar sobre o meu momento <img className="micro-object micro-object-sm" src={OBJECTS.garrafa} alt="" /></a></Reveal>
+              <Reveal className="couple-photo" delay={160}><img src="/images/thais-casal.webp" alt="Thaís Moreira e seu marido em um momento de movimento ao ar livre" /><span>vida em movimento <b><img className="micro-object micro-object-xs" src={OBJECTS.garrafa} alt="" /></b></span></Reveal>
             </div>
             <div className="audience-list">
               {audiences.map(([number, title, text], index) => (
-                <Reveal className="audience-item" delay={index * 120} key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div><b>↗</b></Reveal>
+                <Reveal className="audience-item" delay={index * 120} key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div><b><img className="micro-object micro-object-sm" src={OBJECTS.kettlebell} alt="" /></b></Reveal>
               ))}
             </div>
           </div>
@@ -279,7 +292,7 @@ function App() {
               {faqs.map(([question, answer], index) => {
                 const isOpen = activeFaq === index
                 return <Reveal className={`faq-item ${isOpen ? 'is-open' : ''}`} delay={index * 70} key={question}>
-                  <button type="button" aria-expanded={isOpen} onClick={() => setActiveFaq(isOpen ? null : index)}><span>{question}</span><b>{isOpen ? '−' : '+'}</b></button>
+                  <button type="button" aria-expanded={isOpen} onClick={() => setActiveFaq(isOpen ? null : index)}><span>{question}</span><b><img className={`micro-object micro-object-sm ${isOpen ? 'is-active' : ''}`} src={isOpen ? OBJECTS.kettlebell : OBJECTS.cronometro} alt="" /></b></button>
                   <div className="faq-answer" aria-hidden={!isOpen}><p>{answer}</p></div>
                 </Reveal>
               })}
@@ -290,13 +303,13 @@ function App() {
         <section className="final-cta scene-panel scene-dark" ref={registerScene} data-motion="depth">
           <div className="cta-ring ring-large" aria-hidden="true" /><div className="cta-ring ring-small" aria-hidden="true" />
           <div className="container final-cta-inner">
-            <Reveal><span className="section-index light-index">06 / seu próximo passo</span><h2>Comece pelo que é <em>possível.</em></h2><p>Uma conversa pode ser o espaço entre querer mudar e finalmente encontrar um caminho que faça sentido.</p><a className="button button-coral" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Falar com Thaís no Instagram <span>↗</span></a></Reveal>
+            <Reveal><span className="section-index light-index">06 / seu próximo passo</span><h2>Comece pelo que é <em>possível.</em></h2><p>Uma conversa pode ser o espaço entre querer mudar e finalmente encontrar um caminho que faça sentido.</p><a className="button button-coral" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Falar com Thaís no Instagram <img className="micro-object micro-object-sm" src={OBJECTS.prancheta} alt="" /></a></Reveal>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-grid"><a className="wordmark footer-wordmark" href="#inicio"><span className="wordmark-mark">T<span className="wordmark-dot">.</span></span><span className="wordmark-text">Thaís Moreira<small>personal trainer</small></span></a><p>Estilo de vida que muda o corpo.</p><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram <span>↗</span></a><span className="footer-legal">CREF8762 · © {new Date().getFullYear()}</span></div>
+        <div className="container footer-grid"><a className="wordmark footer-wordmark" href="#inicio"><span className="wordmark-mark">T<span className="wordmark-dot">.</span></span><span className="wordmark-text">Thaís Moreira<small>personal trainer</small></span></a><p>Estilo de vida que muda o corpo.</p><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram <img className="micro-object micro-object-xs" src={OBJECTS.tenis} alt="" /></a><span className="footer-legal">CREF8762 · © {new Date().getFullYear()}</span></div>
       </footer>
     </div>
   )

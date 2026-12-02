@@ -34,6 +34,7 @@ A combinação `#2D3A32` sobre `#F4EFE8` e `#FFFDF8` foi escolhida para texto pr
 1. Círculos concêntricos que sugerem medida, respiração e progressão.
 2. Labels em caixa alta com tracking generoso, como anotações de uma ficha.
 3. Traço coral que atravessa a página e vira indicador de caminho.
+4. Miniobjetos 3D de treino usados como ícones editoriais: eles substituem setas, símbolos de ação e indicadores de estado sem perder a função de cada controle.
 
 ## Interação e acessibilidade
 

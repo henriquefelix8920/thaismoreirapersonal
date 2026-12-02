@@ -69,8 +69,14 @@ button { font: inherit; border: 0; cursor: pointer; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; min-height: 3.2rem; padding: .9rem 1.35rem; border: 1px solid transparent; border-radius: 999px; font-size: .68rem; font-weight: 800; letter-spacing: .08em; line-height: 1.2; text-align: center; text-transform: uppercase; transition: transform .3s ease, background .3s ease, color .3s ease, box-shadow .3s ease; }
 .button span, .text-link span { font-size: 1rem; transition: transform .3s ease; }
+.micro-object { display: inline-block; flex: 0 0 auto; width: 2.35rem; height: 2.35rem; object-fit: contain; pointer-events: none; filter: drop-shadow(0 .28rem .22rem rgba(32,43,37,.18)); transition: transform .3s ease, filter .3s ease; }
+.micro-object-xs { width: 1.55rem; height: 1.55rem; }
+.micro-object-sm { width: 2rem; height: 2rem; }
+.micro-object-md { width: 2.7rem; height: 2.7rem; }
+.button .micro-object, .text-link .micro-object { filter: drop-shadow(0 .2rem .18rem rgba(32,43,37,.18)); }
 .button:hover, .button:focus-visible { transform: translateY(-3px); box-shadow: 0 .75rem 1.6rem rgba(32,43,37,.14); }
 .button:hover span, .button:focus-visible span, .text-link:hover span, .text-link:focus-visible span { transform: translate(3px, -3px); }
+.button:hover .micro-object, .button:focus-visible .micro-object, .text-link:hover .micro-object, .text-link:focus-visible .micro-object { transform: translate(3px, -3px) rotate(8deg); }
 .button-primary { background: var(--coral); color: var(--green-deep); }
 .button-dark { background: var(--green); color: var(--sand); }
 .button-coral { background: var(--coral); color: var(--green-deep); }
@@ -106,7 +112,7 @@ button { font: inherit; border: 0; cursor: pointer; }
 
 .ticker { overflow: hidden; padding: 1.05rem 0; background: var(--coral); color: var(--green-deep); }
 .ticker-track { display: flex; align-items: center; justify-content: space-around; min-width: max-content; gap: 2.2rem; animation: ticker 24s linear infinite; font-size: .67rem; font-weight: 800; letter-spacing: .14em; }
-.ticker-track i { font-style: normal; }
+.ticker-object { width: 1.75rem; height: 1.75rem; object-fit: contain; filter: drop-shadow(0 .2rem .18rem rgba(32,43,37,.18)); transform: rotate(-12deg); }
 @keyframes ticker { to { transform: translateX(-33.33%); } }
 
 .section { padding: clamp(6rem, 12vw, 12rem) 0; overflow: hidden; }
@@ -134,15 +140,17 @@ button { font: inherit; border: 0; cursor: pointer; }
 .dark-intro { max-width: 370px; color: rgba(244,239,232,.62); font-size: 1rem; line-height: 1.6; }
 .method-dial { position: absolute; bottom: 5%; left: 0; width: 9rem; height: 9rem; display: grid; place-items: center; border: 1px solid rgba(244,239,232,.35); border-radius: 50%; color: rgba(244,239,232,.7); font-size: .52rem; font-weight: 800; letter-spacing: .14em; line-height: 1.35; text-align: center; transform: rotate(-15deg); }
 .method-dial::before { position: absolute; inset: .65rem; border: 1px dashed rgba(228,107,69,.7); border-radius: 50%; content: ''; }
-.method-dial b { position: absolute; right: -1rem; bottom: .7rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--coral); color: var(--green-deep); font-size: 1rem; }
+.method-dial b { position: absolute; right: -1rem; bottom: .7rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--coral); color: var(--green-deep); font-size: 1rem; }
+.method-dial b .micro-object { width: 2rem; height: 2rem; filter: drop-shadow(0 .2rem .15rem rgba(32,43,37,.2)); transform: rotate(-20deg); }
 .step-list { padding-top: 4rem; }
 .step { position: relative; display: grid; grid-template-columns: 3rem 1fr 2rem; gap: 1.5rem; align-items: start; padding: 2.25rem 0; border-top: 1px solid var(--line-light); }
 .step:last-child { border-bottom: 1px solid var(--line-light); }
 .step-number { margin: .25rem 0 0; }
 .step h3 { margin-bottom: .7rem; font-family: var(--display); font-size: clamp(2.4rem, 4vw, 4.8rem); font-weight: 400; letter-spacing: -.04em; line-height: .9; }
 .step p { max-width: 370px; margin-bottom: 0; color: rgba(244,239,232,.62); font-size: .98rem; line-height: 1.6; }
-.step-arrow { color: var(--coral); font-size: 1.4rem; transition: transform .3s; }
-.step:hover .step-arrow { transform: translate(4px, -4px); }
+.step-arrow { display: grid; place-items: center; color: var(--coral); transition: transform .3s; }
+.step-arrow .micro-object { filter: drop-shadow(0 .25rem .2rem rgba(0,0,0,.22)); transform: rotate(-16deg); }
+.step:hover .step-arrow { transform: translate(4px, -4px) rotate(8deg); }
 .method-ambient { position: absolute; border: 1px solid rgba(244,239,232,.09); border-radius: 50%; pointer-events: none; }
 .ambient-a { top: 12%; right: -16%; width: 45vw; height: 45vw; }
 .ambient-b { bottom: -30%; left: -18%; width: 30vw; height: 30vw; border-color: rgba(228,107,69,.22); }
@@ -161,7 +169,8 @@ button { font: inherit; border: 0; cursor: pointer; }
 .service-content h3 { margin-bottom: .8rem; font-family: var(--display); font-size: clamp(2rem, 3.5vw, 4.2rem); font-weight: 400; letter-spacing: -.045em; line-height: .95; }
 .service-content p { max-width: 590px; margin-bottom: 1.1rem; color: rgba(45,58,50,.73); font-size: .96rem; line-height: 1.6; }
 .service-content small { color: rgba(45,58,50,.6); font-size: .68rem; font-weight: 800; letter-spacing: .04em; }
-.service-link { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid currentColor; border-radius: 50%; color: var(--coral); font-size: 1rem; transition: transform .35s; }
+.service-link { display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border: 1px solid currentColor; border-radius: 50%; color: var(--coral); font-size: 1rem; transition: transform .35s; }
+.service-link .micro-object { width: 2.7rem; height: 2.7rem; }
 .service-card:hover .service-link { transform: translate(4px, -4px); }
 
 .audience-section { min-height: 80svh; }
@@ -181,14 +190,17 @@ button { font: inherit; border: 0; cursor: pointer; }
 .audience-item > span { margin: .2rem 0 0; color: var(--green-deep); }
 .audience-item h3 { margin-bottom: .6rem; font-size: 1rem; letter-spacing: -.015em; }
 .audience-item p { max-width: 360px; margin-bottom: 0; color: rgba(32,43,37,.7); font-size: .9rem; line-height: 1.55; }
-.audience-item b { font-size: 1.2rem; font-weight: 400; }
+.audience-item b { display: grid; place-items: center; font-size: 1.2rem; font-weight: 400; }
+.audience-item b .micro-object { transform: rotate(10deg); }
 
 .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 13%; }
 .faq-section .section-intro > p { max-width: 330px; color: rgba(45,58,50,.66); font-size: .9rem; line-height: 1.55; }
 .faq-list { border-top: 1px solid var(--line); }
 .faq-item { border-bottom: 1px solid var(--line); }
 .faq-item button { display: flex; align-items: center; justify-content: space-between; gap: 2rem; width: 100%; padding: 1.45rem 0; background: transparent; color: var(--green); font-size: 1rem; font-weight: 700; line-height: 1.35; text-align: left; }
-.faq-item button b { display: grid; place-items: center; flex: 0 0 auto; width: 2rem; height: 2rem; border: 1px solid var(--green); border-radius: 50%; color: var(--coral); font-size: 1.2rem; font-weight: 400; transition: background .3s, color .3s; }
+.faq-item button b { display: grid; place-items: center; flex: 0 0 auto; width: 2.8rem; height: 2.8rem; border: 1px solid var(--green); border-radius: 50%; color: var(--coral); font-size: 1.2rem; font-weight: 400; transition: background .3s, color .3s; }
+.faq-item button b .micro-object { width: 2.35rem; height: 2.35rem; transform: rotate(-8deg); }
+.faq-item button b .micro-object.is-active { transform: rotate(12deg) scale(1.08); }
 .faq-item button:hover b, .faq-item button:focus-visible b { background: var(--green); color: var(--sand); }
 .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
 .faq-answer p { min-height: 0; overflow: hidden; max-width: 610px; margin: 0; color: rgba(45,58,50,.7); font-size: .9rem; line-height: 1.65; }
