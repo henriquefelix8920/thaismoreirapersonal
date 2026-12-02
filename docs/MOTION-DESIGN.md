@@ -10,7 +10,7 @@ A implementação usa CSS transforms e um controlador pequeno em `requestAnimati
 
 - Eyebrow entra primeiro; headline, apoio e CTAs entram em cascata.
 - A composição gráfica tem círculos em velocidades diferentes e um cartão central que reage levemente ao ponteiro.
-- O eixo visual coral acompanha o scroll com `scaleY`, enquanto os anéis fazem parallax vertical.
+- O eixo visual rosa pink acompanha o scroll com `scaleY`, enquanto os anéis fazem parallax vertical.
 - Fallback: composição estática e todos os elementos visíveis.
 
 ### 2. Problema — transição A: aproximação do fundo
@@ -23,13 +23,13 @@ A implementação usa CSS transforms e um controlador pequeno em `requestAnimati
 ### 3. Método — transição B: descida de cima para baixo
 
 - Painel começa acima do eixo visual, com pequena inclinação e escala 0.95.
-- O scroll traz a superfície do verde profundo para o centro, como uma folha de treino que desce à mesa.
+- O scroll traz a superfície do vinho-magenta escuro para o centro, como uma folha de treino que desce à mesa.
 - Cena sticky: no desktop, a coluna visual fica temporariamente fixa enquanto cada passo recebe destaque conforme entra em vista.
 
 ### 4. Formatos — transição A: aproximação do fundo
 
 - Cards de oferta acompanham o painel; o primeiro recebe uma escala ligeiramente maior no foco.
-- Uma linha coral faz a passagem entre cartões.
+- Uma linha rosa pink faz a passagem entre cartões.
 - Reveal staggered nos cards, disparado ao entrar na viewport.
 
 ### 5. Para você — transição B: descida de cima para baixo
@@ -40,7 +40,7 @@ A implementação usa CSS transforms e um controlador pequeno em `requestAnimati
 ### 6. FAQ / CTA — transição A: aproximação do fundo
 
 - O bloco de dúvidas entra com a mesma lógica de painel recuado, mas com amplitude menor.
-- O CTA final possui microinteração de seta e um brilho coral sutil no press/hover.
+- O CTA final possui microinteração de seta e um brilho rosa pink sutil no press/hover.
 
 ## Fallbacks
 
