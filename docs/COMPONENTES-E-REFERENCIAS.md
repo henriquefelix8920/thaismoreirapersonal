@@ -5,7 +5,7 @@
 - Navegação sticky compacta com indicador de marca e CTA de Instagram.
 - Hero editorial com foto de corrida tratada, moldura 2.5D e órbitas próprias em CSS.
 - Painéis de seção com controlador scroll-linked alternando aproximação em perspectiva e descida de cima para baixo.
-- Cards de oferta com borda, número, detalhe coral e microinteração.
+- Cards de oferta com borda, número, detalhe rosa pink e microinteração.
 - Sequência sticky de método com estado ativo derivado da rolagem.
 - Accordion de dúvidas acessível.
 - CTA final com link para o perfil público fornecido.
