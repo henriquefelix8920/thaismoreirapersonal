@@ -39,13 +39,36 @@ As correções de código desta auditoria estão na branch `audit-prelaunch` par
 
 Foi identificada e corrigida uma falha de navegação em larguras tablet (641–920 px). As folhas de estilo possuem regras específicas para larguras até 920 px e 640 px.
 
-**Pendente:** teste visual real nos breakpoints 320, 375, 414, 768, 1024, 1280, 1440 e 1920 px, orientação retrato/paisagem, zoom e teclado virtual. Não foi possível executar navegador automatizado nesta sessão.
+**Testado em Chromium/Playwright:** larguras 320, 375, 414, 768, 920, 1024, 1280, 1440 e 1920 px; orientações retrato e paisagem em 375×375, 844×375, 768×1024 e 1024×768. Não houve rolagem horizontal. O menu abriu em 320, 375, 414, 768 e 920 px, exibiu os links, fechou com Escape e devolveu o foco ao botão. FAQ foi aberto com sucesso. As 26 instâncias de imagens presentes na página carregaram. Nenhum erro de console, requisição falha ou resposta HTTP 4xx/5xx foi observado no fluxo testado.
+
+**Ainda pendente:** teste em dispositivos físicos, zoom do navegador, teclado virtual e validação nos navegadores Safari, Firefox e Edge.
 
 ### 3. Performance e Core Web Vitals
 
 Otimizações estáticas realizadas: uso das versões WebP dos oito objetos, lazy loading da foto abaixo da dobra, prioridade/preload da foto do hero, preconnect de fontes e remoção de `@import` de fontes do CSS. O loop perpétuo de animação foi removido.
 
-**Sem medição:** não foram obtidas notas PageSpeed/Lighthouse nem medições de LCP, CLS ou INP. Não reportar pontuações até executar PageSpeed Insights e Lighthouse em ambiente público e navegador real. O peso total do diretório de assets ainda inclui as versões PNG originais não referenciadas; removê-las exige confirmar a política de retenção dos originais.
+**Lighthouse local (Chromium headless, prévia):**
+
+| Categoria | Mobile | Desktop |
+|---|---:|---:|
+| Performance | 90 | 99 |
+| Acessibilidade | 100 | 100 |
+| Boas práticas | 92 | 92 |
+| SEO | 66 | 66 |
+
+| Métrica | Mobile | Desktop |
+|---|---:|---:|
+| FCP | 1,6 s | 0,5 s |
+| LCP | 3,5 s | 0,8 s |
+| TBT | 90 ms | 20 ms |
+| CLS | 0,00 | 0,00 |
+| Speed Index | 1,8 s | 0,9 s |
+
+O teste móvel apontou oportunidades estimadas de cerca de 771 ms em redirecionamentos e 150 ms em JavaScript não utilizado. Parte do tempo de redirecionamento é efeito do acesso temporário protegido da prévia, não uma medição do domínio público.
+
+**PageSpeed Insights oficial:** a API respondeu HTTP 429 porque a quota diária do projeto usado para a consulta está configurada em zero. Por isso, as notas acima são do Lighthouse local e não devem ser chamadas de notas PSI. Não houve medição de INP de campo/CrUX: a prévia protegida e marcada como noindex não fornece dados públicos representativos de usuários reais. 
+
+**Limitações que afetam a interpretação:** o Vercel injeta `X-Robots-Tag: noindex` em prévias; isso explica a auditoria Lighthouse de indexabilidade e parte da nota SEO 66. O Vercel também injeta `vercel.live/_next-live/feedback/feedback.js`; a CSP do site bloqueia esse script de preview, e o Lighthouse registra esse bloqueio em erros de console/Issues, reduzindo a nota de boas práticas. Não se recomenda afrouxar a CSP para esse script de diagnóstico. Os scores de SEO e boas práticas precisam ser repetidos no domínio público, sem o wrapper de preview.
 
 ### 4. SEO técnico
 
@@ -53,7 +76,10 @@ Otimizações estáticas realizadas: uso das versões WebP dos oito objetos, laz
 - Uma tag H1 e hierarquia de títulos conferidas por inspeção.
 - Open Graph e Twitter Cards básicos adicionados.
 - Favicon SVG e `robots.txt` presentes.
-- Página 404 marcada como `noindex, follow`.
+- Página 404 marcada como `noindex, follow`; verificada com resposta HTTP 404 e identidade visual própria.
+- `robots.txt` e favicon verificados com HTTP 200.
+
+**Lighthouse na prévia:** SEO 66, com falha de indexabilidade causada pelo header `X-Robots-Tag: noindex` injetado pela Vercel nos deployments de preview. Não deve ser tratado como resultado da futura versão pública.
 
 **Pendente:** definir domínio público final antes de canonical, sitemap com URLs absolutas, imagem OG dedicada e envio ao Search Console/Bing Webmaster Tools. Não há hreflang porque há apenas português. Dados estruturados foram adiados para não inventar endereço, área de atendimento, dados legais ou avaliações.
 
@@ -63,13 +89,17 @@ Correções/recursos encontrados: idioma do documento, skip link, textos alterna
 
 A paleta foi conferida numericamente nos principais pares: vinho sobre rosa pastel aproximadamente 7,05:1; rosa claro sobre vinho aproximadamente 13,60:1; vinho escuro de contraste sobre pink aproximadamente 4,84:1.
 
-**Pendente:** auditoria visual completa de todos os estados, teste com leitor de tela (NVDA/VoiceOver/TalkBack) e navegação manual por teclado em navegador real. As imagens com legendas receberam camada de fundo para aumentar a legibilidade, mas fotografias variáveis exigem validação visual.
+**Testado com axe-core (WCAG 2.1 A/AA + boas práticas):** zero violações automáticas em mobile (375 px) e desktop (1280 px), com 40 regras aprovadas em cada viewport. O primeiro passe encontrou duas violações (nome acessível do logo e landmark do CTA flutuante); ambas foram corrigidas e a segunda execução ficou sem violações. Navegação por teclado confirmou link skip visível no primeiro Tab, foco visível e acionamento por Enter até o conteúdo principal. Menu com Escape e FAQ também foram testados.
+
+A verificação automática de contraste permaneceu como avaliação incompleta em alguns elementos, então zero violações axe não equivale a certificação WCAG. Ainda falta teste com leitor de tela (NVDA/VoiceOver/TalkBack) e validação manual de contraste nos estados fotográficos e interativos.
 
 ### 6. Segurança e privacidade
 
 Headers adicionados no Vercel: CSP, HSTS, X-Content-Type-Options, Referrer-Policy, X-Frame-Options e Permissions-Policy. Não foi encontrado backend, banco, área autenticada ou formulário próprio no repositório.
 
-**Pendente:** validar os headers efetivos na resposta HTTP do domínio público; executar `npm audit`/SCA após instalação das dependências; revisar permissões da conta GitHub/Vercel, 2FA e configurações de backup; publicar política de privacidade com os dados reais do controlador e canal de contato. Não foi adicionado banner de cookies porque não há analytics ou tracker de terceiros no código examinado; reavaliar caso sejam instaladas ferramentas de rastreamento.
+**Validado na prévia:** respostas HTTP incluem CSP, HSTS, X-Content-Type-Options, Referrer-Policy, X-Frame-Options e Permissions-Policy. CSP permite os endpoints Google Fonts necessários e não gerou erros de rede no Playwright. O workflow GitHub Actions concluiu `npm audit --audit-level=high`, auditoria estática e build com sucesso.
+
+**Pendente:** repetir a validação no domínio público, revisar permissões da conta GitHub/Vercel, 2FA e configurações de backup; publicar política de privacidade com os dados reais do controlador e canal de contato. Não foi adicionado banner de cookies porque não há analytics ou tracker de terceiros no código examinado; reavaliar caso sejam instaladas ferramentas de rastreamento.
 
 ### 7. Analytics e monitoramento
 
@@ -104,3 +134,18 @@ O workflow em `.github/workflows/quality.yml` executa instalação limpa, audito
 4. Fornecer informações reais para política de privacidade e dados estruturados (endereço/área de atendimento e contato, se aplicável).
 5. Conectar Google Search Console/Bing e a ferramenta de analytics aprovada.
 6. Aprovar execução dos testes visuais no preview e posterior merge para produção.
+
+
+## Resultados de testes da prévia — 2 de dezembro de 2026
+
+- **Deploy de teste:** Vercel Preview `audit-prelaunch`, deployment READY. SSO do projeto permaneceu ativado; um link temporário de prévia foi usado para as medições.
+- **Playwright/Chromium:** oito larguras obrigatórias verificadas (320, 375, 414, 768, 1024, 1280, 1440 e 1920 px), além de 920 px. Zero overflow horizontal.
+- **Orientação:** retrato e paisagem testados em 375×375, 844×375, 768×1024 e 1024×768; sem overflow.
+- **Interações:** menu mobile, Escape, retorno de foco, skip link, FAQ e âncoras internas testados. CTA WhatsApp conferido estaticamente quanto ao destino e `noopener noreferrer`; não foi enviada mensagem.
+- **Assets e erros:** 26 imagens carregadas, zero âncoras internas quebradas, zero erros de console, zero requisições falhas e zero respostas HTTP 4xx/5xx durante o fluxo automatizado.
+- **Axe-core:** 0 violações em 375 px e 1280 px; 40 regras aprovadas por viewport. Verificação de contraste permaneceu incompleta em determinados elementos.
+- **Lighthouse local:** performance 90 mobile / 99 desktop; acessibilidade 100/100; boas práticas 92/92; SEO 66/66. Métricas e limitações constam acima.
+- **PageSpeed Insights:** API não executada devido à quota diária zero (HTTP 429); scores PSI oficiais não disponíveis nesta rodada.
+- **404:** URL inexistente devolveu HTTP 404 com página personalizada. `robots.txt` e favicon devolveram HTTP 200.
+
+A validação foi feita em Chromium de laboratório. Não representa teste em dispositivos físicos, leitores de tela, Safari/Firefox/Edge nem dados de campo (CrUX/INP). Repetir Lighthouse/PSI e verificar indexabilidade depois de anexar o domínio público e retirar a proteção de preview de acordo com a política de lançamento.
