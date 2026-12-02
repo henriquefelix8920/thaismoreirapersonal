@@ -10,9 +10,9 @@
   height: 4.15rem;
   border: 2px solid rgba(255, 255, 255, .88);
   border-radius: 50%;
-  background: #25d366;
-  color: #fff;
-  box-shadow: 0 0.65rem 1.8rem rgba(13, 73, 39, .3);
+  background: var(--pink-strong, #FF1E8A);
+  color: #FFF1F8;
+  box-shadow: 0 0.65rem 1.8rem rgba(82, 4, 43, .3);
   text-decoration: none;
   isolation: isolate;
   animation: whatsapp-float-bob 3.2s ease-in-out infinite;
@@ -23,7 +23,7 @@
   position: absolute;
   z-index: -1;
   inset: -5px;
-  border: 2px solid rgba(37, 211, 102, .55);
+  border: 2px solid rgba(255, 30, 138, .55);
   border-radius: inherit;
   content: '';
   animation: whatsapp-float-pulse 2.1s ease-out infinite;
@@ -38,9 +38,9 @@
 
 .whatsapp-float:hover,
 .whatsapp-float:focus-visible {
-  color: #fff;
+  color: #FFF1F8;
   transform: translateY(-4px) scale(1.06);
-  box-shadow: 0 0.9rem 2.2rem rgba(13, 73, 39, .38);
+  box-shadow: 0 0.9rem 2.2rem rgba(82, 4, 43, .38);
 }
 
 .whatsapp-float-label {
@@ -48,8 +48,8 @@
   right: calc(100% + .8rem);
   padding: .7rem 1rem;
   border-radius: 999px;
-  background: var(--green-deep, #202b25);
-  color: #fff;
+  background: var(--wine, #52042B);
+  color: #FFF1F8;
   font-family: var(--body, system-ui, sans-serif);
   font-size: .72rem;
   font-weight: 800;
