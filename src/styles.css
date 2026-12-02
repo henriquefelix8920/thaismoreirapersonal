@@ -29,7 +29,7 @@ button { font: inherit; border: 0; cursor: pointer; }
 .site-shell { overflow: clip; }
 .container { width: min(var(--container), calc(100% - 2 * clamp(1.25rem, 4vw, 4.5rem))); margin: 0 auto; }
 
-.site-header { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1rem clamp(1.25rem, 4vw, 4.5rem); border-bottom: 1px solid rgba(82, 4, 43, .12); background: rgba(255, 241, 248, .94); color: var(--wine); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.site-header { position: absolute; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1rem clamp(1.25rem, 4vw, 4.5rem); border-bottom: 1px solid rgba(82, 4, 43, .12); background: rgba(255, 241, 248, .94); color: var(--wine); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .wordmark { display: inline-flex; align-items: center; gap: .7rem; }
 .wordmark-mark { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 1px solid currentColor; border-radius: 50%; font-family: var(--display); font-size: 1.45rem; line-height: 1; }
 .wordmark-dot { color: var(--pink-strong); }
@@ -138,10 +138,8 @@ button { font: inherit; border: 0; cursor: pointer; }
 .method-sticky { position: sticky; top: 15vh; align-self: start; min-height: 70vh; }
 .light-index { color: var(--pink-base); }
 .dark-intro { max-width: 370px; color: var(--pink-soft); font-size: 1rem; line-height: 1.6; }
-.method-dial { position: absolute; bottom: 5%; left: 0; width: 9rem; height: 9rem; display: grid; place-items: center; border: 1px solid rgba(255, 142, 199,.35); border-radius: 50%; color: var(--pink-base); font-size: .52rem; font-weight: 800; letter-spacing: .14em; line-height: 1.35; text-align: center; transform: rotate(-15deg); }
-.method-dial::before { position: absolute; inset: .65rem; border: 1px dashed rgba(255, 30, 138,.7); border-radius: 50%; content: ''; }
-.method-dial b { position: absolute; right: -1rem; bottom: .7rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--pink-strong); color: var(--wine); font-size: 1rem; }
-.method-dial b .micro-object { width: 2rem; height: 2rem; filter: drop-shadow(0 .2rem .15rem rgba(82, 4, 43,.2)); transform: rotate(-20deg); }
+.method-clipboard { position: absolute; bottom: 5%; left: 0; width: 9rem; height: 9rem; display: grid; place-items: center; }
+.method-clipboard img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 .7rem .55rem rgba(0,0,0,.24)); transform: rotate(-15deg); }
 .step-list { padding-top: 4rem; }
 .step { position: relative; display: grid; grid-template-columns: 1fr 2rem; gap: 1.5rem; align-items: start; padding: 2.25rem 0; border-top: 1px solid var(--line-light); }
 .step:last-child { border-bottom: 1px solid var(--line-light); }
@@ -241,7 +239,7 @@ button { font: inherit; border: 0; cursor: pointer; }
   .hero-visual { min-height: 570px; }
   .problem-copy { padding-top: 0; max-width: 650px; }
   .method-sticky { position: relative; top: auto; min-height: 0; }
-  .method-dial { right: 4%; bottom: 0; left: auto; width: 7rem; height: 7rem; }
+  .method-clipboard { right: 4%; bottom: 0; left: auto; width: 7rem; height: 7rem; }
   .step-list { padding-top: 0; }
   .couple-photo { width: min(56%, 300px); margin-top: 3.5rem; }
   .audience-list { padding-top: 0; }
@@ -270,7 +268,7 @@ button { font: inherit; border: 0; cursor: pointer; }
   .signal-row { grid-template-columns: 1fr; gap: 0; margin-top: 4rem; }
   .signal { min-height: 0; padding: 1.2rem 0; }
   .method-section { min-height: auto; }
-  .method-dial { position: relative; right: auto; bottom: auto; margin-top: 2rem; }
+  .method-clipboard { position: relative; right: auto; bottom: auto; left: auto; margin-top: 2rem; }
   .step { grid-template-columns: 1fr 1.5rem; gap: .7rem; padding: 1.7rem 0; }
   .step h3 { font-size: 2.8rem; }
   .step p { font-size: .88rem; }
@@ -280,7 +278,7 @@ button { font: inherit; border: 0; cursor: pointer; }
   .service-content h3 { font-size: 2.45rem; }
   .service-content p { font-size: .88rem; }
   .audience-item { grid-template-columns: 1fr 1.5rem; gap: .7rem; }
-  .couple-photo { width: min(68%, 270px); margin-left: 4%; }
+  .couple-photo { align-self: center; width: min(68%, 270px); margin-right: auto; margin-left: auto; }
   .faq-item button { gap: 1rem; font-size: .92rem; }
   .final-cta { min-height: 70svh; }
   .final-cta h2 { font-size: clamp(3.5rem, 15vw, 5.5rem); }
