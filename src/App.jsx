@@ -180,7 +180,7 @@ function App() {
                 <p>Precisa de um plano que acompanhe a vida real — e de alguém que ajude você a continuar.</p>
                 <div className="hero-actions">
                   <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Começar uma conversa <img className="micro-object micro-object-sm" src={OBJECTS.kettlebell} alt="" loading="lazy" decoding="async" /></a>
-                  <a className="text-link" href="#metodo">Conhecer o método <img className="micro-object micro-object-sm" src={OBJECTS.faixa} alt="" /></a>
+                  <a className="text-link" href="#metodo">Conhecer o método <img className="micro-object micro-object-sm" src={OBJECTS.faixa} alt="" loading="lazy" decoding="async" /></a>
                 </div>
               </Reveal>
             </div>
@@ -205,7 +205,7 @@ function App() {
         </section>
 
         <div className="ticker" aria-label="Mensagem da marca">
-          <div className="ticker-track"><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.corda} alt="" decoding="async" /><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.garrafa} alt="" decoding="async" /><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.kettlebell} alt="" decoding="async" /></div>
+          <div className="ticker-track"><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.corda} alt="" loading="lazy" decoding="async" /><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.garrafa} alt="" loading="lazy" decoding="async" /><span>ESTILO DE VIDA QUE MUDA O CORPO</span><img className="ticker-object" src={OBJECTS.kettlebell} alt="" loading="lazy" decoding="async" /></div>
         </div>
 
         <section className="section scene-panel scene-light" ref={registerScene} data-motion="drop">
@@ -237,7 +237,7 @@ function App() {
                 <h2>Um plano que <em>muda com você.</em></h2>
                 <p className="dark-intro">A proposta é simples: olhar para o seu momento com atenção e transformar intenção em ação possível.</p>
               </Reveal>
-              <div className="method-dial" aria-hidden="true"><span>THAÍS<br />MOREIRA</span><b><img src={OBJECTS.prancheta} alt="" decoding="async" /></b></div>
+              <div className="method-dial" aria-hidden="true"><span>THAÍS<br />MOREIRA</span><b><img src={OBJECTS.prancheta} alt="" loading="lazy" decoding="async" /></b></div>
             </div>
             <div className="step-list">
               {steps.map((step, index) => (
@@ -260,7 +260,7 @@ function App() {
               {services.map((service, index) => (
                 <Reveal className={`service-card ${index === 1 ? 'service-card-featured' : ''}`} delay={index * 100} key={service.title}>
                   <div className="service-content"><span className="service-eyebrow">{service.eyebrow}</span><h3>{service.title}</h3><p>{service.text}</p><small>{service.detail}</small></div>
-                  <span className="service-link"><img className="micro-object micro-object-md" src={OBJECTS[service.icon]} alt="" /></span>
+                  <span className="service-link"><img className="micro-object micro-object-md" src={OBJECTS[service.icon]} alt="" loading="lazy" decoding="async" /></span>
                 </Reveal>
               ))}
             </div>
