@@ -260,7 +260,10 @@ function App() {
 
         <section id="para-voce" className="section scene-panel scene-coral audience-section" ref={registerScene} data-motion="depth">
           <div className="container audience-grid">
-            <Reveal className="section-intro"><span className="section-index coral-index">04 / talvez seja você</span><h2>O treino pode caber no seu <em>agora.</em></h2><a className="button button-dark" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Conversar sobre o meu momento <span>↗</span></a></Reveal>
+            <div className="audience-showcase">
+              <Reveal className="section-intro"><span className="section-index coral-index">04 / talvez seja você</span><h2>O treino pode caber no seu <em>agora.</em></h2><a className="button button-dark" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Conversar sobre o meu momento <span>↗</span></a></Reveal>
+              <Reveal className="couple-photo" delay={160}><img src="/images/thais-casal.webp" alt="Thaís Moreira e seu marido em um momento de movimento ao ar livre" /><span>vida em movimento <b>↗</b></span></Reveal>
+            </div>
             <div className="audience-list">
               {audiences.map(([number, title, text], index) => (
                 <Reveal className="audience-item" delay={index * 120} key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div><b>↗</b></Reveal>

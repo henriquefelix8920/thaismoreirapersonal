@@ -30,10 +30,10 @@ Tom: próximo, firme, acolhedor e prático. A copy evita promessa absoluta e tra
 - Seção sticky com os três movimentos do método.
 - Segmentação por contexto: rotina cheia, recomeço e busca por direção.
 - FAQ acessível.
-- Rodapé com CREF8762, Instagram e aviso de que fotos pessoais poderão ser inseridas na próxima etapa.
+- Rodapé com CREF8762 e Instagram. As fotos pessoais entram como prova visual de movimento: corrida no hero e vida compartilhada na seção “Para você”.
 
 ## Hipóteses e lacunas
 
 - Não foi informado WhatsApp, e-mail, cidade de atendimento, preços, horários ou link de agendamento. Por isso, o Instagram é o único CTA externo utilizado.
 - Não foram fornecidos depoimentos, resultados ou números de alunos. Nenhum foi inventado.
-- As fotos pessoais ainda serão adicionadas pelo responsável. O primeiro layout usa uma composição gráfica 2.5D, não imagens de terceiros.
+- As duas fotos fornecidas pelo responsável já foram tratadas e inseridas. O restante da linguagem visual continua sendo uma composição gráfica 2.5D, sem imagens de terceiros.

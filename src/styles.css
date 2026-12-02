@@ -166,9 +166,15 @@ button { font: inherit; border: 0; cursor: pointer; }
 
 .audience-section { min-height: 80svh; }
 .audience-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 13%; }
+.audience-showcase { display: flex; flex-direction: column; align-items: flex-start; }
 .coral-index { color: var(--green-deep); }
 .audience-section h2 { max-width: 570px; }
 .audience-section .button { margin-top: 1rem; }
+.couple-photo { position: relative; width: min(72%, 300px); margin-top: 4.5rem; margin-left: 8%; border: .55rem solid var(--sand-bright); background: var(--green); box-shadow: .9rem .9rem 0 var(--green); transform: rotate(4deg); }
+.couple-photo::before { position: absolute; z-index: 2; inset: .7rem; border: 1px solid rgba(255,253,248,.78); content: ''; pointer-events: none; }
+.couple-photo img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center; filter: saturate(.95) contrast(1.03); }
+.couple-photo > span { position: absolute; z-index: 3; right: .8rem; bottom: .8rem; left: .8rem; display: flex; justify-content: space-between; align-items: center; color: var(--sand-bright); font-size: .56rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; text-shadow: 0 1px 9px rgba(32,43,37,.38); }
+.couple-photo b { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border: 1px solid var(--coral); border-radius: 50%; color: var(--coral); font-size: .85rem; }
 .audience-list { padding-top: 3.5rem; }
 .audience-item { display: grid; grid-template-columns: 3rem 1fr 2rem; gap: 1.2rem; align-items: start; padding: 2rem 0; border-top: 1px solid rgba(32,43,37,.4); }
 .audience-item:last-child { border-bottom: 1px solid rgba(32,43,37,.4); }
@@ -224,6 +230,7 @@ button { font: inherit; border: 0; cursor: pointer; }
   .method-sticky { position: relative; top: auto; min-height: 0; }
   .method-dial { right: 4%; bottom: 0; left: auto; width: 7rem; height: 7rem; }
   .step-list { padding-top: 0; }
+  .couple-photo { width: min(56%, 300px); margin-top: 3.5rem; }
   .audience-list { padding-top: 0; }
   .faq-grid { gap: 4rem; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -260,6 +267,7 @@ button { font: inherit; border: 0; cursor: pointer; }
   .service-content h3 { font-size: 2.45rem; }
   .service-content p { font-size: .88rem; }
   .audience-item { grid-template-columns: 2.2rem 1fr 1.5rem; gap: .7rem; }
+  .couple-photo { width: min(68%, 270px); margin-left: 4%; }
   .faq-item button { gap: 1rem; font-size: .92rem; }
   .final-cta { min-height: 70svh; }
   .final-cta h2 { font-size: clamp(3.5rem, 15vw, 5.5rem); }

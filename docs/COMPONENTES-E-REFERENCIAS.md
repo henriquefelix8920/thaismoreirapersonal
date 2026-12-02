@@ -3,7 +3,7 @@
 ## Componentes implementados
 
 - Navegação sticky compacta com indicador de marca e CTA de Instagram.
-- Hero editorial com composição 2.5D própria em CSS, sem asset externo.
+- Hero editorial com foto de corrida tratada, moldura 2.5D e órbitas próprias em CSS.
 - Painéis de seção com controlador scroll-linked alternando aproximação em perspectiva e descida de cima para baixo.
 - Cards de oferta com borda, número, detalhe coral e microinteração.
 - Sequência sticky de método com estado ativo derivado da rolagem.
@@ -16,4 +16,4 @@ A estrutura foi informada pelos padrões de hero, service cards, FAQ e scroll st
 
 ## Ativos
 
-A foto fornecida pela cliente foi tratada com correção de cor, nitidez leve e compressão WebP, sem alterar a identidade da pessoa. Ela está integrada ao hero em uma moldura editorial 2.5D. Não foram usadas fotos stock, pessoas geradas ou ilustrações de terceiros.
+As duas fotos fornecidas pela cliente foram tratadas com correção de cor, nitidez leve e compressão WebP, sem alterar a identidade das pessoas. A foto de corrida está no hero; a foto do casal está na seção “Para você”, em uma moldura de estilo de vida. Não foram usadas fotos stock, pessoas geradas ou ilustrações de terceiros.
