@@ -1,0 +1,95 @@
+/* Botão flutuante de contato pelo WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  z-index: 1000;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 4.15rem;
+  height: 4.15rem;
+  border: 2px solid rgba(255, 255, 255, .88);
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 0.65rem 1.8rem rgba(13, 73, 39, .3);
+  text-decoration: none;
+  isolation: isolate;
+  animation: whatsapp-float-bob 3.2s ease-in-out infinite;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.whatsapp-float::before {
+  position: absolute;
+  z-index: -1;
+  inset: -5px;
+  border: 2px solid rgba(37, 211, 102, .55);
+  border-radius: inherit;
+  content: '';
+  animation: whatsapp-float-pulse 2.1s ease-out infinite;
+}
+
+.whatsapp-float svg {
+  display: block;
+  width: 2.15rem;
+  height: 2.15rem;
+  fill: currentColor;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  color: #fff;
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 0.9rem 2.2rem rgba(13, 73, 39, .38);
+}
+
+.whatsapp-float-label {
+  position: absolute;
+  right: calc(100% + .8rem);
+  padding: .7rem 1rem;
+  border-radius: 999px;
+  background: var(--green-deep, #202b25);
+  color: #fff;
+  font-family: var(--body, system-ui, sans-serif);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(.4rem);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.whatsapp-float:hover .whatsapp-float-label,
+.whatsapp-float:focus-visible .whatsapp-float-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@keyframes whatsapp-float-pulse {
+  0% { opacity: .8; transform: scale(.92); }
+  70%, 100% { opacity: 0; transform: scale(1.42); }
+}
+
+@keyframes whatsapp-float-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@media (max-width: 640px) {
+  .whatsapp-float {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    width: 3.7rem;
+    height: 3.7rem;
+  }
+
+  .whatsapp-float-label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float,
+  .whatsapp-float::before { animation: none; }
+  .whatsapp-float-label { transition: none; }
+}
