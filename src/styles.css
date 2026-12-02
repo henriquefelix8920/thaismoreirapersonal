@@ -84,6 +84,13 @@ button { font: inherit; border: 0; cursor: pointer; }
 .hero-axis { position: absolute; background: rgba(45,58,50,.32); }
 .axis-vertical { width: 1px; height: 100%; }
 .axis-horizontal { width: 100%; height: 1px; }
+.hero-photo-frame { position: relative; z-index: 2; width: min(62%, 390px); aspect-ratio: 3 / 4; overflow: hidden; border: .7rem solid var(--sand-bright); background: var(--green); box-shadow: 1.25rem 1.25rem 0 var(--coral); transform: translateZ(80px) rotateZ(-5deg); }
+.hero-photo-frame::before { position: absolute; z-index: 3; inset: .8rem; border: 1px solid rgba(255,253,248,.72); content: ''; pointer-events: none; }
+.hero-photo-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 54% center; filter: saturate(.94) contrast(1.04); transform: scale(1.015); }
+.hero-photo-wash { position: absolute; z-index: 2; inset: 0; background: linear-gradient(155deg, rgba(45,58,50,.1), transparent 38%, rgba(228,107,69,.16)); mix-blend-mode: multiply; pointer-events: none; }
+.hero-photo-caption { position: absolute; z-index: 4; right: 1.25rem; bottom: 1.25rem; left: 1.25rem; display: flex; align-items: end; justify-content: space-between; gap: 1rem; color: var(--sand-bright); text-shadow: 0 1px 12px rgba(32,43,37,.35); }
+.hero-photo-caption span { font-size: .56rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.hero-photo-caption strong { color: var(--coral); font-family: var(--display); font-size: 1.55rem; font-weight: 400; letter-spacing: -.04em; }
 .hero-core { position: relative; z-index: 2; width: 40%; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 1.3rem; background: var(--green); color: var(--sand); box-shadow: 1.2rem 1.4rem 0 rgba(228,107,69,.9); transform: translateZ(80px) rotateZ(-7deg); }
 .core-number { color: var(--coral); font-size: .68rem; font-weight: 800; letter-spacing: .12em; }
 .core-word { margin-top: auto; font-family: var(--display); font-size: clamp(2.5rem, 5vw, 5.6rem); letter-spacing: -.05em; line-height: .9; }

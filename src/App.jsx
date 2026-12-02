@@ -174,17 +174,17 @@ function App() {
               </Reveal>
             </div>
 
-            <div className="hero-visual" onPointerMove={handlePointerMove} style={{ '--pointer-x': pointer.x, '--pointer-y': pointer.y }} aria-label="Composição gráfica abstrata de movimento" role="img">
+            <div className="hero-visual" onPointerMove={handlePointerMove} style={{ '--pointer-x': pointer.x, '--pointer-y': pointer.y }} aria-label="Thaís Moreira correndo ao ar livre" role="img">
               <div className="hero-visual-note note-top">MOVIMENTO<br /><strong>com sentido</strong></div>
               <div className="hero-orbit orbit-one" />
               <div className="hero-orbit orbit-two" />
               <div className="hero-orbit orbit-three" />
               <div className="hero-axis axis-vertical" />
               <div className="hero-axis axis-horizontal" />
-              <div className="hero-core">
-                <span className="core-number">01</span>
-                <span className="core-word">ritmo</span>
-                <span className="core-caption">a constância<br />começa possível</span>
+              <div className="hero-photo-frame">
+                <div className="hero-photo-wash" />
+                <img src="/images/thais-correndo.webp" alt="Thaís Moreira correndo em um parque" />
+                <div className="hero-photo-caption"><span>01 / presença</span><strong>ritmo real</strong></div>
               </div>
               <div className="hero-visual-note note-bottom">CREF8762<br /><strong>THAÍS MOREIRA</strong></div>
               <div className="hero-stamp">ESTILO DE VIDA<br /><b>QUE MUDA O CORPO</b></div>

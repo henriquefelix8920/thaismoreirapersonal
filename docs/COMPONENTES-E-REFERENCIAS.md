@@ -16,4 +16,4 @@ A estrutura foi informada pelos padrões de hero, service cards, FAQ e scroll st
 
 ## Ativos
 
-Não foram incorporadas fotos de pessoas, imagens stock ou ilustrações geradas. A direção gráfica foi criada em CSS para que as fotos pessoais da cliente possam entrar depois sem reestruturar a página.
+A foto fornecida pela cliente foi tratada com correção de cor, nitidez leve e compressão WebP, sem alterar a identidade da pessoa. Ela está integrada ao hero em uma moldura editorial 2.5D. Não foram usadas fotos stock, pessoas geradas ou ilustrações de terceiros.

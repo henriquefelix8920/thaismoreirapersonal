@@ -2,7 +2,7 @@
 
 ## Para a próxima rodada
 
-- Fotos pessoais autorizadas em alta resolução, preferencialmente uma vertical para o hero, uma horizontal para método e imagens de atendimento.
+- Fotos pessoais adicionais autorizadas em alta resolução, preferencialmente uma horizontal para a seção de método e imagens de atendimento. A foto vertical de corrida já foi integrada ao hero.
 - Confirmar cidade/área de atendimento e se o personal é presencial, semipresencial ou ambos.
 - Confirmar canal comercial preferido além do Instagram: WhatsApp, e-mail ou formulário.
 - Confirmar condições da consultoria, personal e avaliação física para detalhar entregáveis e reduzir dúvidas.
@@ -13,4 +13,4 @@
 
 - O Instagram público é o único canal de CTA porque não foram informados outros contatos.
 - Não há números de resultados, preços, prazos, localização, garantias ou depoimentos fictícios.
-- O visual usa placeholders abstratos de composição, não pessoas geradas ou fotos stock.
+- O visual combina a foto autorizada de corrida com a composição abstrata 2.5D; não foram usadas pessoas geradas ou fotos stock.

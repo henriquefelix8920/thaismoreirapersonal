@@ -17,6 +17,6 @@ npm run build
 
 ## Direção
 
-A experiência usa a ideia “Ritmo real”: um painel editorial de movimento que traduz acompanhamento, consistência e treino possível. A paleta segue aproximadamente 60% areia clara, 30% verde profundo e 10% coral queimado. As fotos pessoais podem ser incorporadas depois nos slots de mídia previstos na composição.
+A experiência usa a ideia “Ritmo real”: um painel editorial de movimento que traduz acompanhamento, consistência e treino possível. A paleta segue aproximadamente 60% areia clara, 30% verde profundo e 10% coral queimado. A primeira foto pessoal autorizada já está tratada e integrada ao hero; novas imagens podem ser adicionadas nas próximas rodadas.
 
 A estratégia, design system, storyboard de movimento e pendências de conteúdo estão em `docs/`.
